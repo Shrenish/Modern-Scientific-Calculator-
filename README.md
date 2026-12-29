@@ -1,243 +1,89 @@
-# 🧮 Scientific Calculator & Math Assistant
+# Scientific Calculator & Math Assistant
 
-A powerful, all-in-one Scientific Calculator and Math Assistant built using **Python 3 and Tkinter**. It combines advanced mathematical calculations, interactive graph plotting, AI-powered problem solving, unit conversions, matrix operations, and statistical analysis in a modern desktop interface.
+A Python desktop application built with Tkinter that combines scientific calculations, programmer utilities, graph plotting, mathematical problem solving, unit conversion, matrix operations, and statistics in one interface.
 
-Designed with simplicity, performance, and accessibility in mind, this application requires **zero third-party dependencies** and uses only Python's standard library.
+## Features
 
----
+### Scientific and programmer calculator
+- Scientific expressions and common mathematical functions.
+- DEG, RAD, and GRAD angle modes.
+- Decimal, hexadecimal, octal, and binary number representations.
+- Memory operations and expression history.
+- Implicit multiplication and percentage handling.
+- Number-theory helpers, including prime checks, factors, and Fibonacci values.
 
-## ✨ Key Features
+### Interactive graphing
+- Plot functions such as `f(x)` and `g(x)`.
+- Zoom and pan around the graph.
+- Display coordinates and an adaptive grid.
+- Plot multiple curves and use graph presets.
+- Detect and mark candidate roots.
 
-### 🧮 1. Scientific & Programmer Calculator
-- Advanced scientific calculations and mathematical expressions.
-- Supports DEG, RAD, and GRAD angle modes.
-- Programmer calculator with DEC, HEX, OCT, and BIN conversions.
-- Memory registers and expression history.
-- Implicit multiplication and percentage calculations.
-- Direct integration with the Math Assistant and 2D Grapher.
+### Math Assistant
+- Local mathematical problem-solving for supported algebra, calculus, geometry, and finance queries.
+- Optional cloud-provider integrations through configured API credentials.
+- Fallback to the local solver when a cloud provider is unavailable.
+- Insert supported results into the calculator or grapher.
 
-### 📈 2. Interactive 2D Grapher
-- Plot mathematical functions such as `f(x)` and `g(x)`.
-- Interactive zooming and mouse-drag panning.
-- Dynamic adaptive grid and coordinate display.
-- Automatic root detection and root markers.
-- Multiple curve plotting.
-- Built-in graph presets.
-- Automatic graph redraw on tab selection and canvas resizing.
+### Additional tools
+- Unit conversion across multiple categories.
+- Reference table of physical and astronomical constants.
+- 2×2 and 3×3 matrix operations, including determinant, inverse, transpose, and multiplication.
+- Descriptive statistics and linear regression.
 
-### 💡 3. AI Math Assistant
-- Step-by-step mathematical problem solving.
-- Supports calculus, algebra, geometry, finance, and physics.
-- Offline mathematical solver with no internet requirement.
-- Cloud AI integration with multiple providers:
-  - Google Gemini
-  - OpenRouter
-  - OpenAI
-  - Groq
-- Automatic fallback to the local solver.
-- One-click options to insert calculations into the calculator or plot functions.
+## Technology
 
-### 📐 4. Units & Physical Constants
-- Unit conversion across 12 categories.
-- Comprehensive physical and astronomical constants.
-- 24 CODATA physical and astronomical constants.
-- Searchable constants table.
-- Double-click insertion of constants into the calculator.
+- Python 3
+- Tkinter
+- Python standard library modules including `math`, `ast`, `re`, `json`, and `urllib`
+- `unittest` for the test suite
 
-### 📊 5. Matrix & Statistics
-- Supports 2×2 and 3×3 matrices.
-- Matrix determinant calculations.
-- Matrix inverse and transpose.
-- Matrix multiplication.
-- Descriptive statistical analysis:
-  - Mean
-  - Median
-  - Mode
-  - Variance
-  - Standard deviation
-  - Interquartile range (IQR)
-- Linear regression analysis.
+The local calculation features do not require third-party Python packages. Cloud AI functionality requires a supported provider API key and an internet connection.
 
-### ⚙️ 6. Settings & Configuration
-- Multiple AI model provider configurations.
-- API key management.
-- Live AI connection testing.
-- Customizable model provider selection.
-
----
-
-## 🛠️ Technology Stack
-
-| Technology | Purpose |
-|---|---|
-| Python 3 | Core programming language |
-| Tkinter | Graphical user interface |
-| Math | Mathematical operations |
-| AST | Safe mathematical expression validation |
-| Regex | Expression processing |
-| JSON | Data handling |
-| urllib | Cloud AI communication |
-| Threading | Non-blocking background operations |
-
-**Dependencies:** No third-party packages required.
-
----
-
-## 📁 Project Structure
+## Project structure
 
 ```text
-Scientific-Calculator/
-│
-├── calculator.py
-│
+.
+├── calculator.py          # Desktop application and tab interface
 ├── engine/
-│   ├── calc_core.py
-│   ├── ai_engine.py
-│   ├── grapher.py
-│   └── converters.py
-│
+│   ├── calc_core.py       # Expression, matrix, and statistics engines
+│   ├── ai_engine.py       # Local solver and cloud AI integration
+│   ├── grapher.py         # Interactive graph canvas
+│   └── converters.py      # Unit conversion and constants
 ├── tests/
-│   └── test_calculator.py
-│
-├── .gitignore
+│   └── test_calculator.py # Automated unit tests
 └── README.md
 ```
 
----
-
-## 🚀 Getting Started
+## Run locally
 
 ### Prerequisites
 
-- Python 3 installed on your computer.
-- Tkinter support enabled in your Python installation.
+- Python 3
+- Tkinter support in the Python installation
 
-No additional libraries, package managers, or virtual environments are required.
-
-### 1. Clone the Repository
+### Setup
 
 ```bash
 git clone https://github.com/Shrenish/Modern-Scientific-Calculator-.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd Modern-Scientific-Calculator-
-```
-
-### 3. Run the Application
-
-```bash
 python calculator.py
 ```
 
-The Scientific Calculator application will launch in a desktop window.
+The application opens in a desktop window. On some Linux distributions, Tkinter must be installed separately through the system package manager.
 
----
-
-## 🧪 Testing
-
-The project includes an automated unit test suite containing **23 tests** covering the calculation engines and conversion modules.
-
-Run the test suite using:
+## Run tests
 
 ```bash
 python -m unittest tests/test_calculator.py
 ```
 
-No build process or additional testing framework is required.
+The repository contains 23 unit tests covering the calculation engine, angle modes, matrix operations, statistics, conversions, local solver cases, and graph-expression compilation.
 
----
+## API credentials
 
-## 🧠 Core Architecture
+The offline mathematical solver does not require an API key. Cloud AI integrations require credentials for the selected provider. Configure them through the application's settings interface and keep them out of source control.
 
-The application follows a modular architecture that separates the graphical interface, mathematical engines, AI functionality, graph plotting, and unit conversion.
+## Notes
 
-### `calculator.py`
-Main application window and six-tab graphical interface.
-
-### `engine/calc_core.py`
-Contains:
-- `CalcEngine`
-- `MatrixEngine`
-- `StatsEngine`
-- `compile_math_expr()`
-
-Handles expression validation, mathematical calculations, matrix operations, statistical analysis, and mathematical expression compilation.
-
-### `engine/ai_engine.py`
-Contains:
-- `LocalMathSolver`
-- `CloudMathAI`
-
-Provides offline mathematical problem solving and asynchronous cloud AI integration.
-
-### `engine/grapher.py`
-Contains:
-- `GraphCanvas`
-
-Implements interactive 2D mathematical graph plotting using the Tkinter Canvas.
-
-### `engine/converters.py`
-Contains:
-- `UnitConverter`
-- `PHYSICAL_CONSTANTS`
-
-Handles unit conversions and physical constant references.
-
-### `tests/test_calculator.py`
-Contains 23 automated unit tests covering the application's core engines and conversion functionality.
-
----
-
-## 🌟 Design & User Experience
-
-- Modern Catppuccin Mocha-inspired dark interface.
-- Six organized application tabs.
-- Interactive mathematical tools.
-- Integrated calculator, graphing, and AI workflows.
-- Offline-first mathematical functionality.
-- Lightweight desktop application.
-
----
-
-## 🔐 Privacy & API Configuration
-
-The local mathematical solver works offline without requiring an API key.
-
-Cloud AI features require an API key from the selected provider. Configure the provider and API key through the application's Settings tab.
-
-Never commit API keys, passwords, or other sensitive credentials to GitHub.
-
----
-
-## 📌 Project Highlights
-
-- 100% Python-based desktop application.
-- Zero required third-party dependencies.
-- Six integrated functional modules.
-- 23 automated unit tests.
-- Offline mathematical problem-solving capabilities.
-- Multiple cloud AI provider integrations.
-- Interactive mathematical graphing.
-- Modular and maintainable architecture.
-
----
-
-## 👨‍💻 Author
-
-**Shrenish**
-
-GitHub: [@Shrenish](https://github.com/Shrenish)
-
----
-
-## 📄 License
-
-No license has been specified yet. All rights and permissions are reserved by the project author unless a license is added.
-
----
-
-**Scientific Calculator & Math Assistant**  
-*Making advanced mathematics simpler, smarter, and more accessible.*
+This is a desktop application, not a hosted web calculator. The repository's source code and tests define the supported behaviour.
